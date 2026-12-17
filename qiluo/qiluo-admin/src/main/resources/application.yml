@@ -6,6 +6,9 @@ qiluo:
   version: 3.9.1
   # 文件路径（默认 ./uploadPath；也可通过环境变量 QILUO_UPLOAD_PATH 覆盖，Linux 可配 /home/qiluo/uploadPath）
   profile: ${QILUO_UPLOAD_PATH:./uploadPath}
+  # 日志目录（默认 ./logs；可通过环境变量 QILUO_LOG_PATH 覆盖）
+  log:
+    path: ${QILUO_LOG_PATH:./logs}
   # 获取ip地址开关
   addressEnabled: false
 
@@ -30,7 +33,7 @@ server:
 # 日志配置（级别唯一事实源；输出格式与文件滚动策略见 logback-spring.xml）
 logging:
   level:
-    # 默认 info 防生产日志堆积；排查问题时临时改为 debug，DEBUG 全量进入 D:/qiluo/logs/sys-debug.log
+    # 默认 info 防生产日志堆积；排查问题时临时改为 debug，DEBUG 全量进入 ./logs/sys-debug.log
     com.qiluo: info
     org.springframework: warn
 
