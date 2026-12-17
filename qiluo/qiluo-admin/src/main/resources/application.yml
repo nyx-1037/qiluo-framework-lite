@@ -4,8 +4,8 @@ qiluo:
   name: Qiluo
   # 版本
   version: 3.9.1
-  # 文件路径 示例（ Windows配置D:/qiluo/uploadPath，Linux配置 /home/qiluo/uploadPath）
-  profile: D:/qiluo/uploadPath
+  # 文件路径（默认 ./uploadPath；也可通过环境变量 QILUO_UPLOAD_PATH 覆盖，Linux 可配 /home/qiluo/uploadPath）
+  profile: ${QILUO_UPLOAD_PATH:./uploadPath}
   # 获取ip地址开关
   addressEnabled: false
 
@@ -51,9 +51,10 @@ spring:
   # 数据源配置（HikariCP，Spring Boot 默认连接池）
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/qiluo?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
-    username: root
-    password: password
+    url: jdbc:mysql://${QILUO_DB_HOST:localhost}:${QILUO_DB_PORT:3306}/${QILUO_DB_NAME:qiluo}?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
+    # 数据库账号密码通过环境变量注入（也可在本地配置文件中填写，勿提交真实凭证）
+    username: ${QILUO_DB_USERNAME:}
+    password: ${QILUO_DB_PASSWORD:}
     hikari:
       # 池中最小空闲连接数
       minimum-idle: 5
@@ -82,14 +83,14 @@ spring:
   data:
     # redis 配置
     redis:
-      # 地址
-      host: localhost
+      # 地址（默认 localhost，可通过环境变量覆盖）
+      host: ${QILUO_REDIS_HOST:localhost}
       # 端口，默认为6379
-      port: 6379
+      port: ${QILUO_REDIS_PORT:6379}
       # 数据库索引
       database: 0
       # 密码
-      password:
+      password: ${QILUO_REDIS_PASSWORD:}
       # 连接超时时间
       timeout: 10s
       lettuce:
@@ -107,8 +108,8 @@ spring:
 token:
   # 令牌自定义标识
   header: Authorization
-  # 令牌密钥（部署前务必替换为足够长的随机值，建议经环境变量注入）
-  secret: qiluo-demo-secret-please-replace-with-your-own-random-value
+  # 令牌密钥（通过环境变量 QILUO_TOKEN_SECRET 或外部配置注入，勿在仓库中提交真实密钥）
+  secret: ${QILUO_TOKEN_SECRET:}
   # 令牌有效期（默认30分钟）
   expireTime: 30
 
